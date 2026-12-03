@@ -8,16 +8,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     permissions:
       contents: write
     strategy:
       matrix:
+        os: [ ubuntu-latest, windows-latest ]
         java: [ '17', '21' ]
 
     steps:
       - uses: actions/checkout@v4
-      - name: Set up JDK ${{ matrix.java }}
+      - name: Set up JDK ${{ matrix.java }} on ${{ matrix.os }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ matrix.java }}
